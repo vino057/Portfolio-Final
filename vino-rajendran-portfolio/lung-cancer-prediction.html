@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Lung Cancer Prediction System | Vino.dev</title>
+
+  <meta name="description"
+    content="Lung Cancer Prediction System built using HTML, CSS, Python, Flask, APIs and datasets.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* PROJECT HERO */
+
+    .lc-hero {
+      padding-top: 65px;
+      padding-bottom: 35px;
+    }
+
+    .lc-back {
+      display: inline-block;
+      margin-bottom: 35px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      transition: color .2s ease;
+    }
+
+    .lc-back:hover {
+      color: var(--cyan);
+    }
+
+    .lc-hero .eyebrow {
+      margin: 0 0 15px;
+    }
+
+    .lc-hero h1 {
+      max-width: 900px;
+      font-size: clamp(44px, 8vw, 78px);
+      line-height: 1.04;
+      letter-spacing: -.075em;
+      margin: 0;
+    }
+
+    .lc-hero h1 span {
+      color: var(--accent);
+    }
+
+    .lc-lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 20px 0 30px;
+    }
+
+
+    /* PROJECT INFORMATION */
+
+    .lc-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(17, 26, 45, .7);
+    }
+
+    .lc-meta div span {
+      display: block;
+      color: var(--cyan);
+      font: 9px var(--mono);
+      letter-spacing: .12em;
+      margin-bottom: 7px;
+    }
+
+    .lc-meta strong {
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+
+    /* COMMON SECTION */
+
+    .lc-section {
+      padding-top: 65px;
+      padding-bottom: 20px;
+    }
+
+
+    /* PROJECT DESCRIPTION */
+
+    .lc-description {
+      margin-top: 20px;
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--cyan);
+      border-radius: 7px;
+      background: rgba(17, 26, 45, .62);
+    }
+
+    .lc-description h3 {
+      margin: 8px 0;
+    }
+
+    .lc-description p,
+    .lc-feature p,
+    .lc-step p,
+    .lc-note p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .lc-kicker {
+      color: var(--cyan);
+      font: 9px var(--mono);
+      letter-spacing: .13em;
+    }
+
+
+    /* IMAGE GALLERY */
+
+    .lc-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .lc-shot {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      cursor: pointer;
+    }
+
+    .lc-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+
+    .lc-shot:hover img {
+      transform: scale(1.04);
+    }
+
+    .lc-shot span {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 6px 9px;
+      background: rgba(11, 16, 32, .88);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: white;
+      font: 9px var(--mono);
+      letter-spacing: .04em;
+      pointer-events: none;
+    }
+
+
+    /* FEATURES */
+
+    .lc-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .lc-feature {
+      position: relative;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 26, 45, .66);
+    }
+
+    .lc-feature small {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      color: #65738d;
+      font: 9px var(--mono);
+    }
+
+    .lc-feature h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+
+    .lc-feature p {
+      margin: 0;
+    }
+
+
+    /* PROJECT WORKFLOW */
+
+    .lc-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .lc-step {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 26, 45, .66);
+    }
+
+    .lc-step small {
+      color: var(--cyan);
+      font: 9px var(--mono);
+    }
+
+    .lc-step h3 {
+      font-size: 14px;
+      margin: 15px 0 8px;
+    }
+
+    .lc-step p {
+      margin: 0;
+    }
+
+
+    /* TECHNOLOGIES */
+
+    .lc-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .lc-stack span {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: rgba(17, 26, 45, .72);
+      color: var(--text);
+      font: 10px var(--mono);
+    }
+
+
+    /* PROJECT NOTE */
+
+    .lc-note {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 26, 45, .62);
+    }
+
+    .lc-note strong {
+      color: var(--cyan);
+    }
+
+    .lc-note p {
+      margin: 8px 0 0;
+    }
+
+
+    /* CONTACT SECTION */
+
+    .lc-cta {
+      margin-top: 80px;
+      padding: 65px 0;
+      text-align: center;
+      border-block: 1px solid var(--line);
+      background: linear-gradient(
+        120deg,
+        rgba(30, 39, 69, .72),
+        rgba(14, 23, 41, .82)
+      );
+    }
+
+    .lc-cta h2 {
+      font-size: clamp(34px, 5vw, 54px);
+      margin: 0;
+      letter-spacing: -.06em;
+    }
+
+    .lc-cta h2 span {
+      color: var(--accent);
+    }
+
+    .lc-cta p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 14px 0 22px;
+    }
+
+
+    /* IMAGE LIGHTBOX */
+
+    .lc-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(3, 7, 16, .95);
+    }
+
+    .lc-lightbox.open {
+      display: flex;
+    }
+
+    .lc-lightbox img {
+      max-width: 94vw;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .lc-close {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 800px) {
+
+      .lc-meta {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .lc-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+    @media (max-width: 560px) {
+
+      .lc-hero {
+        padding-top: 45px;
+      }
+
+      .lc-meta {
+        gap: 17px 12px;
+        padding: 18px;
+      }
+
+      .lc-meta strong {
+        font-size: 11px;
+      }
+
+      .lc-section {
+        padding-top: 48px;
+      }
+
+      .lc-features,
+      .lc-steps,
+      .lc-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .lc-description {
+        padding: 20px;
+      }
+
+      .lc-lightbox {
+        padding: 15px;
+      }
+
+    }
+
+  </style>
+
+  <script src="script.js" defer></script>
+
+</head>
+
+
+<body id="top">
+
+  <!-- BACKGROUND EFFECTS -->
+
+  <div class="background-effects" aria-hidden="true">
+
+    <div class="gradient-orb orb-one"></div>
+    <div class="gradient-orb orb-two"></div>
+    <div class="gradient-orb orb-three"></div>
+
+    <div class="background-grid"></div>
+
+    <div class="floating-particles">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <nav class="nav container" aria-label="Main navigation">
+
+      <a class="brand" href="index.html" aria-label="Vino home">
+
+        <span class="brand-mark">V<span>.</span></span>
+
+        <span>
+          vino<span class="brand-muted">.dev</span>
+        </span>
+
+      </a>
+
+      <button
+        class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        type="button"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links">
+
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+
+        <a href="index.html#contact" class="nav-contact">
+          Let's talk <span>↗</span>
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- PROJECT HERO -->
+
+    <section class="lc-hero container">
+
+      <a class="lc-back" href="index.html#projects">
+        ← Back to projects
+      </a>
+
+      <p class="eyebrow">PROJECT DETAILS / 01</p>
+
+      <h1>
+        Lung Cancer <span>Prediction System.</span>
+      </h1>
+
+      <p class="lc-lead">
+        A web-based Lung Cancer Prediction System developed using
+        HTML, CSS, Python and Flask. The project uses datasets and
+        API communication to support its data-processing and
+        prediction workflow through a simple web interface.
+      </p>
+
+      <div class="lc-meta">
+
+        <div>
+          <span>PROJECT TYPE</span>
+          <strong>Web-based prediction system</strong>
+        </div>
+
+        <div>
+          <span>FRONTEND</span>
+          <strong>HTML &amp; CSS</strong>
+        </div>
+
+        <div>
+          <span>BACKEND</span>
+          <strong>Python &amp; Flask</strong>
+        </div>
+
+        <div>
+          <span>INTEGRATION</span>
+          <strong>APIs</strong>
+        </div>
+
+        <div>
+          <span>DATA</span>
+          <strong>Datasets</strong>
+        </div>
+
+        <div>
+          <span>APPLICATION</span>
+          <strong>Prediction system</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="lc-section container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">01 / OVERVIEW</p>
+
+        <h2>
+          About the <span>project.</span>
+        </h2>
+
+      </div>
+
+      <div class="lc-description">
+
+        <span class="lc-kicker">PROJECT SUMMARY</span>
+
+        <h3>
+          A web-based approach to dataset-driven lung cancer prediction
+        </h3>
+
+        <p>
+          The Lung Cancer Prediction System is an academic software
+          project designed to provide a web interface for a
+          dataset-based prediction process.
+
+          The frontend is developed using HTML and CSS, while
+          Python and Flask handle the backend operations.
+          The application also uses API communication as part
+          of its workflow.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECT IMAGE GALLERY -->
+
+    <section class="lc-section container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">02 / GALLERY</p>
+
+        <h2>
+          Project screenshots <span>&amp; interface.</span>
+        </h2>
+
+      </div>
+
+
+      <div class="lc-gallery">
+
+        <!-- IMAGE 01 -->
+
+        <button
+          class="lc-shot"
+          type="button"
+          aria-label="View home page screenshot"
+        >
+
+          <img
+            src="images/admindash.png"
+            alt="Lung Cancer Prediction System home page"
+            loading="lazy"
+          >
+
+          <span>Home page</span>
+
+        </button>
+
+
+        <!-- IMAGE 02 -->
+
+        <button
+          class="lc-shot"
+          type="button"
+          aria-label="View registration screenshot"
+        >
+
+          <img
+            src="images/auth.png"
+            alt="User registration page"
+            loading="lazy"
+          >
+
+          <span>User registration</span>
+
+        </button>
+
+
+        <!-- IMAGE 03 -->
+
+        <button
+          class="lc-shot"
+          type="button"
+          aria-label="View prediction form screenshot"
+        >
+
+          <img
+            src="images/qns.png"
+            alt="Lung cancer prediction form"
+            loading="lazy"
+          >
+
+          <span>Prediction form</span>
+
+        </button>
+
+
+        <!-- IMAGE 04 -->
+
+        <button
+          class="lc-shot"
+          type="button"
+          aria-label="View prediction result screenshot"
+        >
+
+          <img
+            src="images/report.png"
+            alt="Lung cancer prediction result"
+            loading="lazy"
+          >
+
+          <span>Prediction result</span>
+
+        </button>
+
+      </div>
+
+      <p style="color:var(--muted);font-size:10px">
+        Select an image to view it larger.
+      </p>
+
+    </section>
+
+
+    <!-- PROJECT FEATURES -->
+
+    <section class="lc-section container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">03 / FUNCTIONALITY</p>
+
+        <h2>
+          Core project <span>features.</span>
+        </h2>
+
+      </div>
+
+      <div class="lc-features">
+
+        <article class="lc-feature">
+
+          <small>01</small>
+
+          <h3>Web-based interface</h3>
+
+          <p>
+            HTML and CSS provide the user interface and
+            form elements used to interact with the system.
+          </p>
+
+        </article>
+
+        <article class="lc-feature">
+
+          <small>02</small>
+
+          <h3>Flask backend</h3>
+
+          <p>
+            Python and Flask handle backend routes and
+            process requests received from the frontend.
+          </p>
+
+        </article>
+
+        <article class="lc-feature">
+
+          <small>03</small>
+
+          <h3>Dataset-based processing</h3>
+
+          <p>
+            The application uses a dataset as part of
+            its prediction workflow.
+          </p>
+
+        </article>
+
+        <article class="lc-feature">
+
+          <small>04</small>
+
+          <h3>API communication</h3>
+
+          <p>
+            API-based communication connects the relevant
+            components of the application.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECT WORKFLOW -->
+
+    <section class="lc-section container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">04 / WORKFLOW</p>
+
+        <h2>
+          How the system <span>works.</span>
+        </h2>
+
+      </div>
+
+      <div class="lc-steps">
+
+        <article class="lc-step">
+
+          <small>STEP 01</small>
+
+          <h3>User input</h3>
+
+          <p>
+            The user enters the information requested
+            by the application.
+          </p>
+
+        </article>
+
+        <article class="lc-step">
+
+          <small>STEP 02</small>
+
+          <h3>Backend request</h3>
+
+          <p>
+            The frontend sends the submitted information
+            to the Flask backend.
+          </p>
+
+        </article>
+
+        <article class="lc-step">
+
+          <small>STEP 03</small>
+
+          <h3>Data processing</h3>
+
+          <p>
+            The backend processes the request through
+            the dataset-based prediction workflow.
+          </p>
+
+        </article>
+
+        <article class="lc-step">
+
+          <small>STEP 04</small>
+
+          <h3>Result display</h3>
+
+          <p>
+            The application displays the generated
+            prediction result to the user.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+
+    <section class="lc-section container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">05 / DEVELOPMENT</p>
+
+        <h2>
+          Tools &amp; <span>technologies.</span>
+        </h2>
+
+      </div>
+
+      <div class="lc-stack">
+
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Python</span>
+        <span>Flask</span>
+        <span>APIs</span>
+        <span>Datasets</span>
+
+      </div>
+
+      <div class="lc-note">
+
+        <strong>Educational project disclaimer</strong>
+
+        <p>
+          This project is intended for educational and demonstration
+          purposes only. Its prediction output is not a medical
+          diagnosis and should not be used as a substitute for
+          professional medical advice.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="lc-cta">
+
+      <div class="container">
+
+        <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+
+        <h2>
+          Let's build something <span>great.</span>
+        </h2>
+
+        <p>
+          Interested in this project or want to discuss the development?
+        </p>
+
+        <a class="button button-primary" href="index.html#contact">
+          Get in touch <span>↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer container">
+
+    <a class="brand" href="index.html">
+
+      <span class="brand-mark">V<span>.</span></span>
+
+      <span>
+        vino<span class="brand-muted">.dev</span>
+      </span>
+
+    </a>
+
+    <span>Built with curiosity &amp; code.</span>
+
+    <a href="#top">Back to top ↑</a>
+
+    <span class="copyright">
+      © <span id="year"></span>
+    </span>
+
+  </footer>
+
+
+  <!-- IMAGE LIGHTBOX -->
+
+  <div
+    class="lc-lightbox"
+    id="lcLightbox"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Project screenshot viewer"
+  >
+
+    <button
+      class="lc-close"
+      id="lcClose"
+      type="button"
+      aria-label="Close image"
+    >
+      ×
+    </button>
+
+    <img
+      id="lcLightboxImage"
+      src=""
+      alt=""
+    >
+
+  </div>
+
+
+  <!-- PAGE JAVASCRIPT -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const galleryButtons = document.querySelectorAll(".lc-shot");
+      const lightbox = document.getElementById("lcLightbox");
+      const lightboxImage = document.getElementById("lcLightboxImage");
+      const closeButton = document.getElementById("lcClose");
+
+      /* OPEN IMAGE */
+
+      galleryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+          const thumbnail = button.querySelector("img");
+
+          if (!thumbnail) {
+            return;
+          }
+
+          // Use the exact image path used by the thumbnail.
+          const imagePath = thumbnail.getAttribute("src");
+
+          lightboxImage.src = imagePath;
+          lightboxImage.alt = thumbnail.alt;
+
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+
+          document.body.style.overflow = "hidden";
+
+        });
+
+      });
+
+
+      /* CLOSE IMAGE */
+
+      function closeLightbox() {
+
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        lightboxImage.src = "";
+        lightboxImage.alt = "";
+
+        document.body.style.overflow = "";
+
+      }
+
+
+      closeButton.addEventListener("click", closeLightbox);
+
+
+      /* CLOSE WHEN CLICKING OUTSIDE IMAGE */
+
+      lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+
+      });
+
+
+      /* CLOSE USING ESCAPE KEY */
+
+      document.addEventListener("keydown", function (event) {
+
+        if (
+          event.key === "Escape" &&
+          lightbox.classList.contains("open")
+        ) {
+          closeLightbox();
+        }
+
+      });
+
+
+      /* FOOTER YEAR */
+
+      const yearElement = document.getElementById("year");
+
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
